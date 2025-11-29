@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Project Room - Salami AbdulQayyum Aderinola</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#071026;
+    --card:rgba(255,255,255,0.04);
+    --accent:#06b6d4;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: 'Poppins', system-ui, Arial;
+    background: linear-gradient(135deg,#0b1220,#072038 60%,#081226);
+    color:#e6eef6;
+    padding:28px;
+  }
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  h1{margin:0;font-size:20px}
+  p.lead{margin:6px 0 0;color:rgba(230,238,246,0.85)}
+
+  /* Controls */
+  .controls{display:flex;gap:8px;align-items:center}
+  .btn{background:var(--accent);border:none;padding:8px 12px;border-radius:8px;color:#052026;font-weight:700;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(255,255,255,0.04)}
+
+  main{max-width:1100px;margin:22px auto}
+
+  /* Gallery: 2 columns */
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:16px;
+    margin-top:18px;
+  }
+  .btp{
+    margin-top: 20px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #020b0e;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+  }
+
+  .card{
+    background:var(--card);
+    border-radius:12px;
+    overflow:hidden;
+    position:relative;
+    cursor:pointer;
+    border:1px solid rgba(255,255,255,0.03);
+    transition:transform .22s ease, box-shadow .22s ease;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 45px rgba(2,6,23,0.6)}
+
+  .thumb{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    display:block;
+    background:#000;
+  }
+  .meta{padding:10px}
+  .meta h4{margin:0;font-size:15px}
+  .meta p{margin:6px 0 0;color:rgba(230,238,246,0.8);font-size:13px}
+
+  .play{
+    position:absolute;left:12px;top:12px;background:rgba(0,0,0,0.5);padding:8px;border-radius:10px;
+  }
+  .play svg{width:18px;height:18px;fill:#fff}
+
+  /* Modal viewer */
+  .modal{position:fixed;inset:0;background:linear-gradient(180deg,rgba(2,6,23,0.9),rgba(2,6,23,0.95));display:none;align-items:center;justify-content:center;padding:24px;z-index:9999}
+  .modal.open{display:flex}
+  .viewer{width:100%;max-width:1200px;max-height:92vh;background:#000;border-radius:10px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .viewer img,.viewer video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+  .close{position:absolute;top:12px;right:12px;background:rgba(255,255,255,0.06);border-radius:8px;padding:8px;color:#fff;cursor:pointer;border:1px solid rgba(255,255,255,0.03)}
+  .caption{position:absolute;left:18px;top:16px;color:#fff;font-weight:700;text-shadow:0 8px 22px rgba(0,0,0,0.6)}
+
+  /* responsive */
+  @media (max-width:900px){
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .thumb{height:180px}
+  }
+  @media (max-width:600px){
+    .gallery{grid-template-columns:1fr}
+    .thumb{height:160px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Welcome to Salami AbdulQayyum Aderinola project room</h1>
+    <p class="lead">Tap any item to view full screen. Images and videos are provided for demo — replace with your files if you want.</p>
+  </div>
+  <div class="controls">
+    <button class="btn" id="shuffleBtn">Shuffle</button>
+    <button class="btn ghost" id="filterImages">Images</button>
+    <button class="btn ghost" id="filterVideos">Videos</button>
+    <button class="btn ghost" id="showAll">All</button>
+  </div>
+</header>
+
+<main>
+  <section class="gallery" id="gallery">
+    <!-- Many image and video cards (external thumbnails + data-src to media) -->
+    <article class="card" data-type="image" data-src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1400" data-title="Landing page UI">
+      <img class="thumb" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=60&auto=format&fit=crop" alt="">
+      <div class="meta"><h4>Landing page UI</h4><p>Responsive design</p></div>
+    </article>
+
+    <article class="card" data-type="video" data-src="MovieBox - Opera 2025-10-13 09-07-45.mp4" data-title="Hero Video">
+      <div class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <img class="thumb" src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=900&q=60&auto=format&fit=crop" alt="">
+      <div class="meta"><h4>Hero Video</h4><p>Short demo</p></div>
+    </article>
+
+    <article class="card" data-type="video" data-src="TB Movies - Opera 2025-11-21 01-45-56.mp4" data-title="Hero Video 2">
+      <div class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <img class="thumb" src="12 Essential JavaScript Websites Every Web Developer Should Be Familiar With.jpeg" alt="">
+      <div class="meta"><h4>Hero Video</h4><p>Short demo</p></div>
+    </article>
+
+
+    <article class="card" data-type="video" data-src="Frontend Pratical - Opera 2025-10-02 05-08-18.mp4" data-title="Walkthrough">
+      <div class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <img class="thumb" src="0_PTYPrhiKcgCEBnfD.jpg" alt="">
+      <div class="meta"><h4>Walkthrough</h4><p>Feature demo</p></div>
+    </article>
+
+    <article class="card" data-type="video" data-src="FAQ Page - Opera 2025-09-26 01-02-58.mp4" data-title="Hero Video 2">
+      <div class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <img class="thumb" src="Screenshot 2025-09-26 005739.png" alt="">
+      <div class="meta"><h4>FAQ Page</h4><p>Short demo</p></div>
+    </article>
+
+
+    <article class="card" data-type="image" data-src="https://images.unsplash.com/photo-1581276879432-15d4a9b9f2d3?w=1400" data-title="Code Screenshot">
+      <img class="thumb" src="d9316667-6f07-4286-ab7b-b5c2e3e8d891.jpeg" alt="">
+      <div class="meta"><h4>Code Screenshot</h4><p>Frontend code</p></div>
+    </article>
+
+    <article class="card" data-type="video" data-src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" data-title="Prototype Demo">
+      <div class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <img class="thumb" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=60&auto=format&fit=crop" alt="">
+      <div class="meta"><h4>Prototype Demo</h4><p>Clickable prototype</p></div>
+    </article>
+
+    <article class="card" data-type="image" data-src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=1400" data-title="Project Preview">
+      <img class="thumb" src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=900&q=60&auto=format&fit=crop" alt="">
+      <div class="meta"><h4>Project Preview</h4><p>Final result</p></div>
+    </article>
+
+    <article class="card" data-type="image" data-src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1400" data-title="Another Project">
+      <img class="thumb" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=60&auto=format&fit=crop" alt="">
+      <div class="meta"><h4>Another Project</h4><p>More work</p></div>
+    </article>
+    <button class="btp"><a href="index.html">Back to portfolio</a></button>
+
+  </section>
+</main>
+
+<!-- Modal -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="viewer" role="document">
+    <button class="close" id="closeBtn" title="Close">✕</button>
+    <div class="caption" id="caption"></div>
+    <img id="viewerImg" src="" alt="" style="display:none">
+    <video id="viewerVid" src="" controls style="display:none;max-height:92vh"></video>
+  </div>
+</div>
+
+<script>
+  const gallery = document.getElementById('gallery');
+  const modal = document.getElementById('modal');
+  const viewerImg = document.getElementById('viewerImg');
+  const viewerVid = document.getElementById('viewerVid');
+  const caption = document.getElementById('caption');
+  const closeBtn = document.getElementById('closeBtn');
+  const shuffleBtn = document.getElementById('shuffleBtn');
+  const filterImages = document.getElementById('filterImages');
+  const filterVideos = document.getElementById('filterVideos');
+  const showAll = document.getElementById('showAll');
+
+  gallery.addEventListener('click', e => {
+    const card = e.target.closest('.card');
+    if (!card) return;
+    const type = card.dataset.type;
+    const src = card.dataset.src;
+    const title = card.dataset.title || '';
+    openViewer(type, src, title);
+  });
+
+  function openViewer(type, src, title){
+    caption.textContent = title;
+    modal.classList.add('open');
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden','false');
+    viewerImg.style.display = 'none';
+    viewerVid.style.display = 'none';
+    viewerVid.pause();
+    viewerVid.src = '';
+
+    if (type === 'image'){
+      viewerImg.src = src;
+      viewerImg.alt = title;
+      viewerImg.style.display = 'block';
+    } else if (type === 'video'){
+      viewerVid.src = src;
+      viewerVid.style.display = 'block';
+      viewerVid.autoplay = true;
+      viewerVid.play().catch(()=>{/* autoplay blocked */});
+    }
+  }
+
+  function closeViewer(){
+    modal.classList.remove('open');
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden','true');
+    viewerVid.pause();
+    viewerVid.src = '';
+  }
+
+  closeBtn.addEventListener('click', closeViewer);
+  modal.addEventListener('click', e => {
+    if (e.target === modal) closeViewer();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeViewer();
+  });
+
+  // shuffle
+  shuffleBtn.addEventListener('click', ()=>{
+    const items = Array.from(gallery.children);
+    for (let i = items.length -1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      gallery.appendChild(items[j]);
+      items.splice(j,1);
+    }
+  });
+
+  // filters
+  filterImages.addEventListener('click', ()=>{
+    Array.from(gallery.children).forEach(c=>{
+      c.style.display = c.dataset.type === 'image' ? '' : 'none';
+    });
+  });
+  filterVideos.addEventListener('click', ()=>{
+    Array.from(gallery.children).forEach(c=>{
+      c.style.display = c.dataset.type === 'video' ? '' : 'none';
+    });
+  });
+  showAll.addEventListener('click', ()=>{
+    Array.from(gallery.children).forEach(c=> c.style.display = '');
+  });
+
+</script>
+</body>
+</html>
